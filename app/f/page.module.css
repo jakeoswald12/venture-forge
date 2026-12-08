@@ -471,8 +471,8 @@
   content: "";
   position: absolute;
   left: 0; right: 0;
-  top: calc(8% + clamp(4.5rem, 8vw, 7rem));
-  bottom: calc(3.5% + clamp(4.5rem, 8vw, 7rem));
+  top: calc(6% + clamp(3rem, 5.5vw, 5rem));
+  bottom: calc(2% + clamp(3rem, 5.5vw, 5rem));
   background: var(--ink);
   z-index: 0;
 }
@@ -584,7 +584,7 @@
   .polaroid[data-i="2"], .polaroid[data-i="5"] { display: none; }
   .polaroid[data-i="1"] { display: block; }
   .vision { padding-block: calc(var(--space) * 1.3); }
-  .vision::before { top: calc(var(--space) * 1.3 + clamp(3rem, 12vw, 5rem)); bottom: 0; }
+  .vision::before { top: calc(var(--space) * 1.3 + clamp(2rem, 8vw, 3.5rem)); bottom: 0; }
 }
 @media (max-width: 640px) {
   .locGrid { grid-template-columns: 1fr; }
