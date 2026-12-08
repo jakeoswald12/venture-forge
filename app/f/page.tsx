@@ -50,10 +50,7 @@ export default function Page() {
             <h1 className={s.h1}>
               {taglineA} <span className={s.gold}>{taglineB}</span>
             </h1>
-            <div className={s.heroSide}>
-              <p>{brand.description}</p>
-              <a href={links.register} className={`${s.btn} ${s.btnLg}`}><span>Register</span></a>
-            </div>
+            <p className={s.heroSub}>{brand.description}</p>
           </div>
           <div className={`${s.container} ${s.heroDates}`}>
             {upcoming.map((l) => (
@@ -63,22 +60,58 @@ export default function Page() {
               </a>
             ))}
           </div>
-          <svg className={s.torn} viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d={torn(7)} /></svg>
+        </section>
+
+        {/* Recap */}
+        <section className={s.section} id="recap">
+          <div className={s.container}>
+            <h2 className={s.h2} data-reveal>Austin 2026 <span className={s.gold}>recap</span></h2>
+            <RecapVideo src={video.recap.src} poster={video.recap.poster} label={video.recap.label} duration={video.recap.duration} />
+          </div>
+          <div className={s.strip} aria-hidden="true">
+            <div className={s.stripTrack}>
+              {[...strip, ...strip].map((p, i) => (
+                <img key={i} src={p} alt="" width={1100} height={733} decoding="async" />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Vision */}
+        <section className={s.vision} id="vision">
+          <svg className={s.tornTop} viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d={torn(23, true)} /></svg>
+          <div className={s.polaroids} aria-hidden="true">
+            {polaroids.map((p, i) => (
+              <span key={p} className={s.polaroid} data-i={i}>
+                <img src={p} alt="" width={1100} height={733} loading="lazy" />
+              </span>
+            ))}
+          </div>
+          <div className={`${s.container} ${s.visionInner}`}>
+            <h2 className={s.h2} data-reveal>{vision.heading}</h2>
+            <p className={s.visionBody} data-reveal>{vision.body}</p>
+            <p className={s.visionQuote} data-reveal>{vision.quote}</p>
+            <div data-reveal><a href={links.register} className={`${s.btn} ${s.btnLg}`}><span>Register</span></a></div>
+          </div>
+          <svg className={s.torn} viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d={torn(41)} /></svg>
         </section>
 
         {/* Locations */}
         <section className={s.section} id="locations">
           <div className={s.container}>
-            <h2 className={`${s.h2} ${s.center}`} data-reveal>Locations</h2>
-            <Locations />
-            <dl className={s.stats}>
-              {stats.map((st, i) => (
-                <div key={st.label} data-reveal style={{ ["--d" as string]: `${i * 80}ms` }}>
-                  <dd><CountUp value={st.value} /></dd>
-                  <dt>{st.label}</dt>
-                </div>
-              ))}
-            </dl>
+            <h2 className={s.h2} data-reveal>Locations</h2>
+            <Locations
+              aside={
+                <dl className={s.stats}>
+                  {stats.map((st, i) => (
+                    <div key={st.label} data-reveal style={{ ["--d" as string]: `${i * 80}ms` }}>
+                      <dd><CountUp value={st.value} /></dd>
+                      <dt>{st.label}</dt>
+                    </div>
+                  ))}
+                </dl>
+              }
+            />
           </div>
         </section>
 
@@ -104,7 +137,7 @@ export default function Page() {
         {/* Who it is for */}
         <section className={s.section} id="who">
           <div className={s.container}>
-            <h2 className={`${s.h2} ${s.center}`} data-reveal>Who it <span className={s.gold}>is for</span></h2>
+            <h2 className={s.h2} data-reveal>Who it is for</h2>
             <ul className={s.grid3}>
               {audiences.map((a, i) => (
                 <li key={a.title} className={s.panel} data-reveal style={{ ["--d" as string]: `${i * 100}ms` }}>
@@ -172,44 +205,10 @@ export default function Page() {
           </div>
         </section>
 
-        {/* Recap */}
-        <section className={s.section} id="recap">
-          <div className={s.container}>
-            <h2 className={`${s.h2} ${s.center}`} data-reveal>Austin 2026 <span className={s.gold}>recap</span></h2>
-            <RecapVideo src={video.recap.src} poster={video.recap.poster} label={video.recap.label} duration={video.recap.duration} />
-          </div>
-          <div className={s.strip} aria-hidden="true">
-            <div className={s.stripTrack}>
-              {[...strip, ...strip].map((p, i) => (
-                <img key={i} src={p} alt="" width={1100} height={733} decoding="async" />
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Vision */}
-        <section className={s.vision} id="vision">
-          <svg className={s.tornTop} viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d={torn(23, true)} /></svg>
-          <div className={s.polaroids} aria-hidden="true">
-            {polaroids.map((p, i) => (
-              <span key={p} className={s.polaroid} data-i={i}>
-                <img src={p} alt="" width={1100} height={733} loading="lazy" />
-              </span>
-            ))}
-          </div>
-          <div className={`${s.container} ${s.visionInner}`}>
-            <h2 className={s.h2} data-reveal>{vision.heading}</h2>
-            <p className={s.visionBody} data-reveal>{vision.body}</p>
-            <p className={s.visionQuote} data-reveal>{vision.quote}</p>
-            <div data-reveal><a href={links.register} className={`${s.btn} ${s.btnLg}`}><span>Register</span></a></div>
-          </div>
-          <svg className={s.torn} viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d={torn(41)} /></svg>
-        </section>
-
         {/* Partners */}
         <section className={s.section} id="partners">
           <div className={s.container}>
-            <h2 className={`${s.h2} ${s.center}`} data-reveal>Partners</h2>
+            <h2 className={s.h2} data-reveal>Partners</h2>
             <ul className={s.partners} data-reveal>
               {partners.map((p) => (
                 <li key={p.name}>
@@ -227,7 +226,6 @@ export default function Page() {
         <section className={s.sectionTight} id="register">
           <div className={s.container}>
             <div className={s.cta} data-reveal>
-              <Wordmark className={s.ctaMark} />
               <h2 className={s.h3}>Register</h2>
               <ul className={s.ctaDates}>
                 {upcoming.map((l) => (

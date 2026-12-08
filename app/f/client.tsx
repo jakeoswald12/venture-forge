@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { brand, links, nav } from "@/lib/content";
-import { locations } from "./locations";
+import { locations, mapOnly } from "./locations";
 import { DOTS_PATH, MAP_H, MAP_W, project } from "./map";
 import s from "./page.module.css";
 
@@ -187,6 +187,8 @@ const LABEL_SIDE: Record<string, string> = {
   birmingham: "br",
   "silicon-valley": "r",
   franklin: "tr",
+  "new-york": "l",
+  "palm-beach": "l",
 };
 
 const CARD_POS: Record<string, string> = {
@@ -195,40 +197,62 @@ const CARD_POS: Record<string, string> = {
   birmingham: "18% 50%",
 };
 
-export function Locations() {
+export function Locations({ aside }: { aside?: React.ReactNode }) {
   const [active, setActive] = useState<string | null>(null);
   const pts = locations.map((l) => ({ ...l, ...project(l.lng, l.lat) }));
+  const mapPts = [...pts, ...mapOnly.map((l) => ({ ...l, ...project(l.lng, l.lat), mapOnly: true }))];
 
   return (
     <>
-      <div className={s.map} data-reveal>
-        <svg viewBox={`0 0 ${MAP_W} ${MAP_H}`} className={s.mapSvg} role="img" aria-label="Map of the United States showing the five Venture Forge locations">
-          <path d={DOTS_PATH} className={s.mapDots} />
-          {pts.map((p) => (
-            <g key={p.slug} className={s.marker} data-active={active === p.slug || undefined} data-soon={p.status === "coming-soon" || undefined}>
-              <circle cx={p.x} cy={p.y} r="15" className={s.markerPulse} />
-              <circle cx={p.x} cy={p.y} r="9.5" className={s.markerRing} />
-              <circle cx={p.x} cy={p.y} r="3.2" className={s.markerDot} />
-            </g>
-          ))}
-        </svg>
-        {pts.map((p) => (
-          <a
-            key={p.slug}
-            href={`#loc-${p.slug}`}
-            className={s.mapLabel}
-            data-side={LABEL_SIDE[p.slug] ?? "r"}
-            data-active={active === p.slug || undefined}
-            style={{ left: `${(p.x / MAP_W) * 100}%`, top: `${(p.y / MAP_H) * 100}%` }}
-            onMouseEnter={() => setActive(p.slug)}
-            onMouseLeave={() => setActive(null)}
-            onFocus={() => setActive(p.slug)}
-            onBlur={() => setActive(null)}
-          >
-            {p.city}
-            {p.status === "coming-soon" && <small>Coming soon</small>}
-          </a>
-        ))}
+      <div className={s.mapRow}>
+        <div className={s.map} data-reveal>
+          <svg viewBox={`0 0 ${MAP_W} ${MAP_H}`} className={s.mapSvg} role="img" aria-label="Map of the United States showing Venture Forge locations">
+            <path d={DOTS_PATH} className={s.mapDots} />
+            {mapPts.map((p) =>
+              p.status === "coming-soon" ? (
+                <g key={p.slug} className={s.marker} data-active={active === p.slug || undefined} data-soon>
+                  <circle cx={p.x} cy={p.y} r="9.5" className={s.markerRing} />
+                </g>
+              ) : (
+                <g key={p.slug} className={s.marker} data-active={active === p.slug || undefined}>
+                  <circle cx={p.x} cy={p.y} r="15" className={s.markerPulse} />
+                  <circle cx={p.x} cy={p.y} r="9.5" className={s.markerRing} />
+                  <circle cx={p.x} cy={p.y} r="3.2" className={s.markerDot} />
+                </g>
+              ),
+            )}
+          </svg>
+          {mapPts.map((p) => {
+            const label = (
+              <>
+                {p.city}
+                {p.status === "coming-soon" && <small>Coming soon</small>}
+              </>
+            );
+            const common = {
+              className: s.mapLabel,
+              "data-side": LABEL_SIDE[p.slug] ?? "r",
+              "data-active": active === p.slug || undefined,
+              style: { left: `${(p.x / MAP_W) * 100}%`, top: `${(p.y / MAP_H) * 100}%` },
+            };
+            return "mapOnly" in p ? (
+              <span key={p.slug} {...common}>{label}</span>
+            ) : (
+              <a
+                key={p.slug}
+                href={`#loc-${p.slug}`}
+                {...common}
+                onMouseEnter={() => setActive(p.slug)}
+                onMouseLeave={() => setActive(null)}
+                onFocus={() => setActive(p.slug)}
+                onBlur={() => setActive(null)}
+              >
+                {label}
+              </a>
+            );
+          })}
+        </div>
+        {aside}
       </div>
 
       <ul className={s.locGrid}>

@@ -15,3 +15,9 @@ export const locations: Location[] = base.map((l) =>
       }
     : l,
 );
+
+// Coming-soon markers shown on the map only (no location card yet).
+export const mapOnly: Location[] = [
+  { slug: "new-york", city: "New York", state: "New York", status: "coming-soon", lat: 40.7128, lng: -74.006 },
+  { slug: "palm-beach", city: "Palm Beach", state: "Florida", status: "coming-soon", lat: 26.7056, lng: -80.0364 },
+];
