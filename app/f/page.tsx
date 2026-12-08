@@ -223,8 +223,8 @@ export default function Page() {
         {/* Register */}
         <section className={s.sectionTight} id="register">
           <div className={s.container}>
+            <h2 className={`${s.h2} ${s.center}`} data-reveal>Register</h2>
             <div className={s.cta} data-reveal>
-              <h2 className={s.h3}>Register</h2>
               <ul className={s.ctaDates}>
                 {upcoming.map((l) => (
                   <li key={l.slug}>
