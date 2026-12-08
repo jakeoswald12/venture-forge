@@ -65,7 +65,7 @@ export default function Page() {
         {/* Recap */}
         <section className={s.section} id="recap">
           <div className={s.container}>
-            <h2 className={s.h2} data-reveal>Austin 2026 <span className={s.gold}>recap</span></h2>
+            <h2 className={`${s.h2} ${s.center}`} data-reveal>Austin 2026 Recap</h2>
             <RecapVideo src={video.recap.src} poster={video.recap.poster} label={video.recap.label} duration={video.recap.duration} />
           </div>
           <div className={s.strip} aria-hidden="true">
@@ -99,7 +99,7 @@ export default function Page() {
         {/* Locations */}
         <section className={s.section} id="locations">
           <div className={s.container}>
-            <h2 className={s.h2} data-reveal>Locations</h2>
+            <h2 className={`${s.h2} ${s.center}`} data-reveal>Locations</h2>
             <Locations
               aside={
                 <dl className={s.stats}>
@@ -118,7 +118,7 @@ export default function Page() {
         {/* Strategy */}
         <section className={s.section} id="strategy">
           <div className={s.container}>
-            <h2 className={s.h2} data-reveal>Strategy</h2>
+            <h2 className={`${s.h2} ${s.center}`} data-reveal>Strategy</h2>
             <ul className={s.grid3}>
               {strategy.map((it, i) => (
                 <li key={it.title} className={`${s.card} ${s.stratCard}`} data-reveal style={{ ["--d" as string]: `${i * 100}ms` }}>
@@ -137,7 +137,7 @@ export default function Page() {
         {/* Who it is for */}
         <section className={s.section} id="who">
           <div className={s.container}>
-            <h2 className={s.h2} data-reveal>Who it is for</h2>
+            <h2 className={`${s.h2} ${s.center}`} data-reveal>Who it’s for</h2>
             <ul className={s.grid3}>
               {audiences.map((a, i) => (
                 <li key={a.title} className={s.panel} data-reveal style={{ ["--d" as string]: `${i * 100}ms` }}>
@@ -181,7 +181,7 @@ export default function Page() {
         {/* Speakers */}
         <section className={s.section} id="speakers">
           <div className={s.container}>
-            <h2 className={s.h2} data-reveal>2026 <span className={s.gold}>speakers</span></h2>
+            <h2 className={`${s.h2} ${s.center}`} data-reveal>2026 Speakers</h2>
             <ul className={s.speakers}>
               {speakers.map((sp, i) => (
                 <li key={sp.name} className={`${s.card} ${s.speaker}`} data-reveal style={{ ["--d" as string]: `${(i % 5) * 60}ms` }}>
@@ -208,7 +208,7 @@ export default function Page() {
         {/* Partners */}
         <section className={s.section} id="partners">
           <div className={s.container}>
-            <h2 className={s.h2} data-reveal>Partners</h2>
+            <h2 className={`${s.h2} ${s.center}`} data-reveal>Partners</h2>
             <ul className={s.partners} data-reveal>
               {partners.map((p) => (
                 <li key={p.name}>

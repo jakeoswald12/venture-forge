@@ -385,7 +385,7 @@
 }
 .panel:hover { border-color: rgba(221, 176, 73, 0.6); }
 .panel > * { margin-left: 2rem; }
-.panelTitle { font-size: clamp(2rem, 1.7rem + 1vw, 2.5rem); line-height: 1; border-left: 0.25rem solid var(--gold); padding: 0.05em 0 0.12em calc(2rem - 0.25rem); margin-left: 0; }
+.panelTitle { font-size: clamp(1.75rem, 1.5rem + 0.9vw, 2.125rem); line-height: 1; letter-spacing: -0.02em; border-left: 0.19rem solid var(--gold); padding: 0.08em 0 0.12em calc(2rem - 0.19rem); margin-left: 0; }
 .panel p { font-size: 1.0625rem; max-width: 24em; flex: 1; }
 .panel .btn { margin-top: 0.75rem; }
 
