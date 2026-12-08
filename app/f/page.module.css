@@ -477,7 +477,7 @@
   bottom: calc(2% + clamp(3rem, 5.5vw, 5rem) - var(--fade));
   background:
     radial-gradient(circle, var(--green) 3.1px, transparent 3.6px) 50% 50% / 12px 12px,
-    var(--ink);
+    #0b0b0b; /* halfway between the page charcoal (#111) and near-black (#050505) */
   -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 var(--fade), #000 calc(100% - var(--fade)), transparent 100%);
   mask-image: linear-gradient(180deg, transparent 0, #000 var(--fade), #000 calc(100% - var(--fade)), transparent 100%);
   z-index: 0;
