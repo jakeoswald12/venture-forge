@@ -182,7 +182,7 @@ export function CountUp({ value }: { value: string }) {
 }
 
 const LABEL_SIDE: Record<string, string> = {
-  austin: "br",
+  austin: "l",
   "dallas-fort-worth": "l",
   birmingham: "br",
   "silicon-valley": "r",
