@@ -23,6 +23,11 @@ const polaroids = [
 
 const upcoming = locations.filter((l) => l.dates);
 
+// "September 23–24, 2026" -> "Sep 23–24 ’26"
+const shortDate = (d: string) =>
+  d.replace(/\b(January|February|March|April|May|June|July|August|September|October|November|December)\b/g, (m) => m.slice(0, 3))
+    .replace(/,?\s*(\d{2})(\d{2})$/, " ’$2");
+
 export default function Page() {
   return (
     <div className={s.root} data-a-root id="top">
@@ -51,7 +56,7 @@ export default function Page() {
             {upcoming.map((l) => (
               <a key={l.slug} href={`#loc-${l.slug}`}>
                 <strong>{l.city}</strong>
-                <span>{l.dates}</span>
+                <span>{l.dates && shortDate(l.dates)}</span>
               </a>
             ))}
           </div>
