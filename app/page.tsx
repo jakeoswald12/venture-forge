@@ -6,6 +6,7 @@ const versions = [
   { path: "/c", name: "C", ref: "Joby Aviation" },
   { path: "/d", name: "D", ref: "Partiful" },
   { path: "/e", name: "E", ref: "Telescope" },
+  { path: "/f", name: "F", ref: "Founders Club, charcoal" },
 ];
 
 export default function Home() {
