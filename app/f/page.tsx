@@ -45,7 +45,7 @@ export default function Page() {
             <h1 className={s.h1}>
               {taglineA} <span className={s.gold}>{taglineB}</span>
             </h1>
-            <p className={s.heroSub}>Connecting Christ-Centered Investors, Founders, and Leaders Through Annual Summits in Key Cities Across the Country.</p>
+            <p className={s.heroSub}>Connecting Christ-centered investors, founders, and leaders through annual summits in key cities across the country.</p>
           </div>
           <div className={`${s.container} ${s.heroDates}`}>
             {upcoming.map((l) => (
