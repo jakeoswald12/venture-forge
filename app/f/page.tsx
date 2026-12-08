@@ -23,17 +23,6 @@ const polaroids = [
 
 const upcoming = locations.filter((l) => l.dates);
 
-function torn(seed: number, flip = false) {
-  let x = seed;
-  const rnd = () => ((x = (x * 9301 + 49297) % 233280), x / 233280);
-  const pts: string[] = [];
-  for (let i = 0; i <= 120; i++) {
-    const y = 10 + rnd() * 9 + Math.sin(i / 7) * 4 + (rnd() > 0.9 ? rnd() * 8 : 0);
-    pts.push(`${(i / 120) * 1440},${(flip ? 40 - y : y).toFixed(1)}`);
-  }
-  return flip ? `M0,0 L${pts.join(" L")} L1440,0 Z` : `M0,40 L${pts.join(" L")} L1440,40 Z`;
-}
-
 export default function Page() {
   return (
     <div className={s.root} data-a-root id="top">
@@ -79,7 +68,6 @@ export default function Page() {
 
         {/* Vision */}
         <section className={s.vision} id="vision">
-          <svg className={s.tornTop} viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d={torn(23, true)} /></svg>
           <div className={s.polaroids} aria-hidden="true">
             {polaroids.map((p, i) => (
               <span key={p} className={s.polaroid} data-i={i}>
@@ -93,7 +81,6 @@ export default function Page() {
             <p className={s.visionQuote} data-reveal>{vision.quote}</p>
             <div data-reveal><a href={links.register} className={`${s.btn} ${s.btnLg}`}><span>Register</span></a></div>
           </div>
-          <svg className={s.torn} viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d={torn(41)} /></svg>
         </section>
 
         {/* Locations */}
