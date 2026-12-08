@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { brand, links, nav } from "@/lib/content";
-import { locations, mapOnly } from "./locations";
+import { locations, mapOnly, SITES } from "./locations";
 import { DOTS_PATH, MAP_H, MAP_W, project } from "./map";
 import s from "./page.module.css";
 
@@ -235,12 +235,19 @@ export function Locations({ aside }: { aside?: React.ReactNode }) {
               "data-active": active === p.slug || undefined,
               style: { left: `${(p.x / MAP_W) * 100}%`, top: `${(p.y / MAP_H) * 100}%` },
             };
-            return "mapOnly" in p ? (
-              <span key={p.slug} {...common}>{label}</span>
+            const site = SITES[p.slug];
+            const hover = "mapOnly" in p ? {} : {
+              onMouseEnter: () => setActive(p.slug),
+              onMouseLeave: () => setActive(null),
+            };
+            return !site ? (
+              <span key={p.slug} {...common} {...hover}>{label}</span>
             ) : (
               <a
                 key={p.slug}
-                href={`#loc-${p.slug}`}
+                href={site}
+                target="_blank"
+                rel="noopener noreferrer"
                 {...common}
                 onMouseEnter={() => setActive(p.slug)}
                 onMouseLeave={() => setActive(null)}
@@ -286,6 +293,17 @@ export function Locations({ aside }: { aside?: React.ReactNode }) {
               )}
               {l.formerly && <p className={s.locFormerly}>Formerly {l.formerly}</p>}
             </div>
+            {SITES[l.slug] && (
+              <a
+                href={SITES[l.slug]}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={s.cardLink}
+                aria-label={`${l.city} website`}
+                onFocus={() => setActive(l.slug)}
+                onBlur={() => setActive(null)}
+              />
+            )}
           </li>
         ))}
       </ul>

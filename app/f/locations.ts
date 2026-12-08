@@ -1,6 +1,12 @@
 // Version F only: shared locations plus the Silicon Valley details from venture-forgesv.org.
 import { locations as base, type Location } from "@/lib/content";
 
+// Each location's own website, where it has one.
+export const SITES: Record<string, string> = {
+  "dallas-fort-worth": "https://www.thelionsdendfw.org/",
+  "silicon-valley": "https://venture-forgesv.org/",
+};
+
 export const locations: Location[] = base.map((l) =>
   l.slug === "silicon-valley"
     ? {
