@@ -189,6 +189,7 @@ const LABEL_SIDE: Record<string, string> = {
   franklin: "tr",
   "new-york": "l",
   "palm-beach": "l",
+  houston: "br",
 };
 
 const CARD_POS: Record<string, string> = {
