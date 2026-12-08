@@ -221,6 +221,14 @@
   padding-bottom: clamp(2rem, 4vw, 3.5rem);
 }
 .h1 { max-width: 11em; animation: rise 1.1s var(--ease) 0.15s both; }
+.heroEyebrow {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  margin-bottom: calc(-1 * clamp(0.25rem, 0.75vw, 0.75rem));
+  font-family: var(--f-tag); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--gold);
+  animation: rise 1.1s var(--ease) 0.05s both;
+}
+.heroEyebrow svg { flex: none; }
 .heroSub { max-width: 34rem; font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem); line-height: 1.45; animation: rise 1.1s var(--ease) 0.35s both; }
 @keyframes rise { from { opacity: 0; transform: translateY(1.5rem); } to { opacity: 1; transform: none; } }
 .heroDates {
@@ -603,7 +611,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .heroMedia, .h1, .heroSub, .heroDates, .stripTrack, .markerPulse { animation: none; }
+  .heroMedia, .heroEyebrow, .h1, .heroSub, .heroDates, .stripTrack, .markerPulse { animation: none; }
   .root *, .root *::before, .root *::after { transition-duration: 0.01ms !important; }
   .strip { overflow-x: auto; }
 }

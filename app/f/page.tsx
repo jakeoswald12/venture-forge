@@ -36,6 +36,12 @@ export default function Page() {
           <HeroVideo src={video.skyline.src} poster={video.skyline.poster} />
           <span className={s.heroShade} aria-hidden="true" />
           <div className={`${s.container} ${s.heroInner}`}>
+            <p className={s.heroEyebrow}>
+              <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                <path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z" fill="currentColor" />
+              </svg>
+              Austin, TX
+            </p>
             <h1 className={s.h1}>
               {taglineA} <span className={s.gold}>{taglineB}</span>
             </h1>
